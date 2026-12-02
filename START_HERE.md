@@ -33,6 +33,10 @@ Try to complete before the first progress check-in:
 2. Open 'SnowfallArchive/SnowfallArchive.pde'.
 3. Press Run. Keep the 'data' folder inside 'SnowfallArchive', because the sketch loads 'snowflakes.csv' from it.
 
+Processing opens every .pde file in the folder as a tab along the top of the editor. Each tab holds one class, and they all run together when you press Run.
+
+To open the Part 1 sketch, open 'MyValorantSoundTrack/MyValorantSoundTrack.pde' and use the LEFT and RIGHT arrow keys to move between rounds.
+
 Controls:
 - Hover over a snowflake to see that match's stats
 - S switches between date order and combat score order

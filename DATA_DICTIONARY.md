@@ -1,6 +1,6 @@
 # Data Dictionary
 
-## Part 1: MyValorantSoundTrack ('valorant_data')
+## Part 1: MyValorantSoundTrack ('valorant_rounds_001-100.csv')
 
 **Observation Unit:** one Valorant round.
 

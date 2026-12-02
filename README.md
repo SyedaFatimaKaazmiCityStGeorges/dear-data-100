@@ -44,9 +44,9 @@ The final result I wish to create is:
 - Coding objects and outputting the observations
 
 ## Repository contents
-- 'MyValorantSoundTrack/' - Part 1 Processing sketch
-- 'MyValorantSoundTrack/data/valorant_data' - Part 1 collected data
-- 'SnowfallArchive/' - **Part 2 final sketch (the one to mark)**
+- 'MyValorantSoundTrack/MyValorantSoundTrack.pde' - Part 1 Processing sketch
+- 'MyValorantSoundTrack/data/valorant_rounds_001-100.csv' - Part 1 collected data
+- 'SnowfallArchive/' - **Part 2 final sketch (the one to mark)**, split into one tab per class
 - 'SnowfallArchive/data/snowflakes.csv' - Part 2 data, 100 matches
 - 'START_HERE.md' - How to run the sketches
 - 'DATA_DICTIONARY.md' - What every column means, for both datasets
@@ -73,11 +73,27 @@ For the Week 10 check-in I changed direction. Logging music, mood and social det
 - clutch, 4k or ace -> sparkle
 - damage delta -> spin direction and speed
 
-**Class and objects:**
-- 'class Snowflake' holds one match and has 'update()', 'display()' and 'drawTooltip()' methods
-- 'setup()' reads 'snowflakes.csv' and creates 100 'Snowflake' objects
-- 'draw()' calls 'update()' and 'display()' on every object
-- 'placeFlakes()' lays them out in a 10 by 10 grid, by date or by combat score
+**Classes and objects:**
+The sketch is split into tabs, one class per tab, so each part is easy to find.
+
+| Tab | Class | What it does |
+|---|---|---|
+| 'SnowfallArchive.pde' | main tab | Loads the CSV, creates every object, runs 'draw()', handles the keys |
+| 'Snowflake.pde' | 'Snowflake' | One match. Stores its stats, works out size, colour and spin, moves to its grid cell and draws itself |
+| 'AgentPalette.pde' | 'AgentPalette' | Keeps each agent's colour in one place so the flakes and the key always match |
+| 'MatchSummary.pde' | 'MatchSummary' | Adds up wins, kills, deaths and ACS across all 100 matches. Methods return the win rate, K/D and average ACS |
+| 'Legend.pde' | 'Legend' | Draws the key panel, agent colours, totals and controls |
+| 'Tooltip.pde' | 'Tooltip' | Draws the stats box for whichever flake the mouse is over |
+| 'NightSky.pde' | 'NightSky' | Draws the gradient background and owns the falling snow |
+| 'SnowParticle.pde' | 'SnowParticle' | One background snow dot (decoration, no data) |
+
+How it runs:
+1. 'setup()' reads 'snowflakes.csv' and creates 100 'Snowflake' objects, one per row.
+2. 'MatchSummary', 'Legend', 'Tooltip' and 'NightSky' objects are created next.
+3. 'arrangeFlakes()' gives every flake a cell in the 10 by 10 grid, by date or by combat score.
+4. Each frame, 'draw()' calls 'update()' and 'display()' on every flake, then draws the legend and the tooltip.
+
+Examples of methods that return a value: 'MatchSummary.winRate()', 'MatchSummary.killDeathRatio()', 'Snowflake.isWin()', 'Snowflake.describe()' and 'AgentPalette.colourFor()'.
 
 **Interaction:** hover over a flake for its stats, press S to sort by date or combat score, press R to show only wins.
 
