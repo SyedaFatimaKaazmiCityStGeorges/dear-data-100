@@ -1,53 +1,22 @@
-# My Personal Valorant Soundtrack - Dear Data 100
+# Snowfall Archive
 
-## Project
-This repository was made for my IN1007 Creative Coding project **Dear Data 100**.
+Dear Data 100 sketch for Creative Coding, by Syeda Fatima Kaazmi.
 
-**The Research Question**
-> This is what I ended up asking myself. How do music, performance, and my social interactions shape my overall experience playing Valorant as a woman?
+My last 100 Valorant Swiftplay matches (24 Sep to 25 Nov 2026), taken from my tracker.gg match history, shown as a field of 100 snowflakes. Every match gets its own crystal, so no two look the same.
 
-The project will depict a dataset that I collect over time from my own Valorant games. **One Valorant round is ONE observation.** The final Processing sketch will show those 100+ data observations.
+## Files
 
-## What am I really collecting in these observations?
-For each round, I plan to record a small set of variables covering:
-- Valorant performance / info (map, agent, result, kills, deaths)
-- Music (whether music is playing, the genre, energy)
-- Mood before and after the round
-- Social experience
-- Whether gender was relevant during the game/interactions
+| File | What it is |
+|---|---|
+| `START_HERE.md` | How to run the sketch |
+| `SnowfallArchive/SnowfallArchive.pde` | The Processing sketch |
+| `SnowfallArchive/data/snowflakes.csv` | The 100 matches, one row each |
+| `SNOWFLAKE_KEY.md` | What each column means and how it shapes a flake |
+| `SCAMPER_SNOWFALL.md` | Creative choices explained with SCAMPER |
 
-No usernames, Riot IDs, names, recordings, or other identifying information about myself or players will be stored.
+## Code
 
-## Processing concept
-Each observation becomes part of the 'GameRound' class and will be displayed as its own visual object. Visual language is a work in progress so it can be evolved throughout the experiment and SCAMPER instead of being fixed before the data is collected.
-
-Current prototype encodings include:
-- kills -> object size
-- mood change -> visual intensity
-- music energy -> rhythm marks
-- social experience -> outline weight
-- gender visibility -> additional outer layer on the object
-
-## Assessment development
-### Part 1
-I will develop:
-- A working Processing sketch
-- A genuinely collected set of observations
-- A working code/method that returns a proper/accurate value
-- This dedicated GiHub repository updating it over the few weeks
-
-### Part 2
-The final result I wish to create is:
-- At least 100 displaying data sets
-- SCAMPER worthy creative decisions I will explain on the page
-- 'GameRound' class creation
-- Coding objects and outputting the observations
-
-## Repository contents
-- 'MyValorantSoundtrack/' - Processing sketch
-- 'MyValorantSoundtrack/data/valorant_data.csv' - All collected data
-- 'resources/' - The projects design resources/notes
-
-
-
-
+- `class Snowflake` holds one match and knows how to move, draw itself and show a tooltip.
+- `setup()` reads `snowflakes.csv` and creates 100 `Snowflake` objects.
+- `draw()` calls `update()` and `display()` on every object.
+- `placeFlakes()` lays them out in a 10 by 10 grid, by date or by combat score.
