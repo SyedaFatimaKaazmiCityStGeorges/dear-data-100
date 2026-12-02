@@ -1,36 +1,8 @@
-# SCAMPER Development Notes for the Dear Data 100 project
+# SCAMPER and ESCAPE: Snowfall Archive
 
-## Substitute
-Make a more expressive visual object instead of a more conventional chart
+How my creative decisions fit the SCAMPER and ESCAPE models.
 
-## Combine
-How to combine gaming, music, mood and social-experience variables in one visual object so that it makes sense and not be unreadable?
-
-## Adapt
-Can I find inspiration in gaming interfaces, music visuals, timelines or diaries' visual languages for the project?
-
-## Modify
-What parts of the data could I change in size, colour, shape, movement, texture or repetition?
-
-## Put to another use
-Can a musical characteristic be encoded from textual to visual
-
-## Eliminate
-What is unnecessary and doesn't need to be put into the dataset? Could be variables, visual elements or information.
-
-## Reverse / Rearrange
-Different stories could be revealed depending on differences in chronological, mood-based, music-based, or interaction-based arrangements.
-
-## Reflection on completed project future prompts
-- What did I predict before collecting the data?
-- What patterns surprised me?
-- Which visual characteristic communicated the best?
-- What did I reject in the process of the project and why?
-- How did the design change as the dataset grew in number?
-
----
-
-# Final SCAMPER decisions: Snowfall Archive (Part 2)
+# SCAMPER
 
 ## Substitute
 Dear Data swapped plain charts for hand-drawn symbols, so I swapped my match stats for snowflakes. A match becomes a crystal instead of a row in a table, and the falling snow replaces a plain chart background.
@@ -92,3 +64,5 @@ I removed axes, numbers and extra variables so the flakes stay clean. Detail onl
 - **Rejected:** the music, mood and social variables from Part 1. Recording them by hand for every round was too slow to reach 100 reliable observations, so I moved to match data that is logged automatically.
 - **What communicated best:** the glowing halo for wins and the size for combat score. You can spot strong games across the grid straight away.
 - **How the design changed:** Part 1 used a 'GameRound' object with rhythm marks and outlines. For Part 2 I kept the one-object-per-observation idea but turned each object into a snowflake, so more fields fit into one shape.
+
+My early SCAMPER questions from Part 1 are in [part1/README.md](../part1/README.md).

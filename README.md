@@ -1,103 +1,98 @@
-# My Personal Valorant Soundtrack - Dear Data 100
+# Snowfall Archive: Dear Data 100
 
-## Project
-This repository was made for my IN1007 Creative Coding project **Dear Data 100**.
+IN1007 Creative Coding, Part 2 sketch check-in. Syeda Fatima Kaazmi.
 
-**The Research Question**
-> This is what I ended up asking myself. How do music, performance, and my social interactions shape my overall experience playing Valorant as a woman?
+My last **100 Valorant Swiftplay matches** (24 Sep to 25 Nov 2026, from my tracker.gg match history), drawn as **100 snowflakes**. One match = one snowflake object.
 
-The project will depict a dataset that I collect over time from my own Valorant games. **One Valorant round is ONE observation.** The final Processing sketch will show those 100+ data observations.
+![Snowfall Archive screenshot](docs/screenshot.png)
 
-## What am I really collecting in these observations?
-For each round, I plan to record a small set of variables covering:
-- Valorant performance / info (map, agent, result, kills, deaths)
-- Music (whether music is playing, the genre, energy)
-- Mood before and after the round
-- Social experience
-- Whether gender was relevant during the game/interactions
 
-No usernames, Riot IDs, names, recordings, or other identifying information about myself or players will be stored.
+## Run it
 
-## Processing concept
-Each observation becomes part of the 'GameRound' class and will be displayed as its own visual object. Visual language is a work in progress so it can be evolved throughout the experiment and SCAMPER instead of being fixed before the data is collected.
+1. Open `SnowfallArchive/SnowfallArchive.pde` in Processing 4.
+2. Press Run.
 
-Current prototype encodings include:
-- kills -> object size
-- mood change -> visual intensity
-- music energy -> rhythm marks
-- social experience -> outline weight
-- gender visibility -> additional outer layer on the object
+Keep the `data` folder inside `SnowfallArchive`, because the sketch loads `snowflakes.csv` from it. Every `.pde` file in the folder opens as its own tab and they all run together.
 
-## Assessment development
-### Part 1
-I will develop:
-- A working Processing sketch
-- A genuinely collected set of observations
-- A working code/method that returns a proper/accurate value
-- This dedicated GiHub repository updating it over the few weeks
+| Control | What it does |
+|---|---|
+| Hover | Shows that match's stats |
+| S | Sort by date / by combat score |
+| R | Show wins only / show all |
+| V | Reverse the order |
 
-### Part 2
-The final result I wish to create is:
-- At least 100 displaying data sets
-- SCAMPER worthy creative decisions I will explain on the page
-- 'GameRound' class creation
-- Coding objects and outputting the observations
 
-## Repository contents
-- 'MyValorantSoundTrack/MyValorantSoundTrack.pde' - Part 1 Processing sketch
-- 'MyValorantSoundTrack/data/valorant_rounds_001-100.csv' - Part 1 collected data
-- 'SnowfallArchive/' - **Part 2 final sketch (the one to mark)**, split into one tab per class
-- 'SnowfallArchive/data/snowflakes.csv' - Part 2 data, 100 matches
-- 'START_HERE.md' - How to run the sketches
-- 'DATA_DICTIONARY.md' - What every column means, for both datasets
-- 'SCAMPER_NOTES.md' - SCAMPER development notes, final SCAMPER decisions and the ESCAPE model
+## How to read a snowflake
 
----
+| On the snowflake | Data |
+|---|---|
+| Colour | Agent I played |
+| Size | Combat score (ACS) |
+| Arms | Kills, one arm per kill |
+| Twigs on each arm | Assists |
+| Dots in the middle ring | Deaths |
+| Glowing halo | Win |
+| Dashed ring | Draw |
+| Gold centre | Top 3 or MVP |
+| Sparkle | Clutch, 4k or ace |
+| Spin | Damage delta: clockwise = dealt more than I took |
 
-## Part 2 final sketch: Snowfall Archive
+Full column list: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 
-For the Week 10 check-in I changed direction. Logging music, mood and social details by hand every round was slow, so for the final sketch I used my Valorant match history from tracker.gg, which records every match automatically.
 
-**Dataset:** my last 100 Valorant Swiftplay matches, 24 Sep to 25 Nov 2026. One match is ONE observation, so the sketch shows exactly 100 data items.
+## Code: classes and objects
 
-**Visual idea:** each match becomes a snowflake. A strong game grows a big, full crystal and a weak one stays small and sparse, so no two flakes look the same.
+`setup()` reads `snowflakes.csv` and creates **100 `Snowflake` objects**, one per row. Each frame, `draw()` calls `update()` and `display()` on every one.
 
-**Encodings:**
-- agent -> colour
-- combat score (ACS) -> size
-- kills -> number of arms
-- assists -> twigs on each arm
-- deaths -> dots in the middle ring
-- win -> glowing halo, draw -> dashed ring
-- top 3 or MVP -> gold centre
-- clutch, 4k or ace -> sparkle
-- damage delta -> spin direction and speed
-
-**Classes and objects:**
-The sketch is split into tabs, one class per tab, so each part is easy to find.
-
-| Tab | Class | What it does |
+| Tab | Class | Job |
 |---|---|---|
-| 'SnowfallArchive.pde' | main tab | Loads the CSV, creates every object, runs 'draw()', handles the keys |
-| 'Snowflake.pde' | 'Snowflake' | One match. Stores its stats, works out size, colour and spin, moves to its grid cell and draws itself |
-| 'AgentPalette.pde' | 'AgentPalette' | Keeps each agent's colour in one place so the flakes and the key always match |
-| 'MatchSummary.pde' | 'MatchSummary' | Adds up wins, kills, deaths and ACS across all 100 matches. Methods return the win rate, K/D and average ACS |
-| 'Legend.pde' | 'Legend' | Draws the key panel, agent colours, totals and controls |
-| 'Tooltip.pde' | 'Tooltip' | Draws the stats box for whichever flake the mouse is over |
-| 'NightSky.pde' | 'NightSky' | Draws the gradient background and owns the falling snow |
-| 'SnowParticle.pde' | 'SnowParticle' | One background snow dot (decoration, no data) |
+| `SnowfallArchive.pde` | main | Loads the data, creates the objects, runs `draw()`, handles keys |
+| `Snowflake.pde` | `Snowflake` | One match: stores its stats, works out size, colour and spin, moves and draws itself |
+| `AgentPalette.pde` | `AgentPalette` | One colour per agent, shared by the flakes and the key |
+| `MatchSummary.pde` | `MatchSummary` | Totals across all 100 matches |
+| `Legend.pde` | `Legend` | The key panel on the right |
+| `Tooltip.pde` | `Tooltip` | The stats box when hovering |
+| `NightSky.pde` | `NightSky` | Background gradient, owns the falling snow |
+| `SnowParticle.pde` | `SnowParticle` | One background snow dot (decoration only) |
 
-How it runs:
-1. 'setup()' reads 'snowflakes.csv' and creates 100 'Snowflake' objects, one per row.
-2. 'MatchSummary', 'Legend', 'Tooltip' and 'NightSky' objects are created next.
-3. 'arrangeFlakes()' gives every flake a cell in the 10 by 10 grid, by date or by combat score.
-4. Each frame, 'draw()' calls 'update()' and 'display()' on every flake, then draws the legend and the tooltip.
+Methods that return a value: `MatchSummary.winRate()`, `killDeathRatio()`, `averageAcs()`, `Snowflake.isWin()`, `Snowflake.describe()`, `AgentPalette.colourFor()`.
 
-Examples of methods that return a value: 'MatchSummary.winRate()', 'MatchSummary.killDeathRatio()', 'Snowflake.isWin()', 'Snowflake.describe()' and 'AgentPalette.colourFor()'.
 
-**Interaction:** hover over a flake for its stats, press S to sort by date or combat score, press R to show only wins, press V to reverse the order.
+## Marking criteria
 
-### How Part 2 compares to my targets
-- 100 observations shown, one object each (the marking criterion is 100 items)
-- Class + objects completed
-- Creative decisions justified with SCAMPER and the ESCAPE model in 'SCAMPER_NOTES.md'
+| Criterion | Where it's shown |
+|---|---|
+| Engagement | Sketch runs in Processing 4, matches the Moodle submission |
+| Data | Exactly 100 matches in `snowflakes.csv`, 100 snowflakes on screen, every one hoverable |
+| Creativity | Snowflake encoding explained with SCAMPER and ESCAPE in [docs/SCAMPER_ESCAPE.md](docs/SCAMPER_ESCAPE.md) |
+| Coding | `Snowflake` class with 100 objects, plus 6 supporting classes |
+
+
+## Check-in talking points (5 minutes)
+
+1. **Data:** "This is my last 100 Valorant matches from tracker.gg. Each snowflake is one match."
+2. **Read one flake:** hover a big glowing one and read it out, for example: "Purple is Reyna, it's big because my combat score was high, it has 8 arms for 8 kills, and it glows because we won."
+3. **Code:** open the `Snowflake` tab. "Each row of the CSV becomes a Snowflake object. It stores the stats and draws itself, and `draw()` loops through all 100."
+4. **Creativity, SCAMPER:**
+   - *Substitute:* snowflakes instead of a chart
+   - *Combine:* 10 pieces of data in one shape
+   - *Adapt:* Dear Data's hand-drawn symbols, built from numbers in code
+   - *Modify:* magnify good games, minify bad ones
+   - *Put to another use:* a winter symbol for gaming data
+   - *Eliminate:* no axes, details only on hover
+   - *Rearrange / Reverse:* press S, R and V live
+5. **What it shows:** 40 wins, 57 losses, 3 draws, mostly Reyna. Press S to show the best games at the top.
+
+
+## Repository layout
+
+```
+SnowfallArchive/        final Part 2 sketch (the one to mark)
+  data/snowflakes.csv   the 100 matches
+  *.pde                 one tab per class
+docs/
+  screenshot.png
+  DATA_DICTIONARY.md    every column, Part 1 and Part 2
+  SCAMPER_ESCAPE.md     creative decisions
+part1/                  Part 1 sketch, data and planning notes
+```
