@@ -50,7 +50,7 @@ The final result I wish to create is:
 - 'SnowfallArchive/data/snowflakes.csv' - Part 2 data, 100 matches
 - 'START_HERE.md' - How to run the sketches
 - 'DATA_DICTIONARY.md' - What every column means, for both datasets
-- 'SCAMPER_NOTES.md' - SCAMPER development notes and final decisions
+- 'SCAMPER_NOTES.md' - SCAMPER development notes, final SCAMPER decisions and the ESCAPE model
 
 ---
 
@@ -95,9 +95,9 @@ How it runs:
 
 Examples of methods that return a value: 'MatchSummary.winRate()', 'MatchSummary.killDeathRatio()', 'Snowflake.isWin()', 'Snowflake.describe()' and 'AgentPalette.colourFor()'.
 
-**Interaction:** hover over a flake for its stats, press S to sort by date or combat score, press R to show only wins.
+**Interaction:** hover over a flake for its stats, press S to sort by date or combat score, press R to show only wins, press V to reverse the order.
 
 ### How Part 2 compares to my targets
 - 100 observations shown, one object each (the marking criterion is 100 items)
 - Class + objects completed
-- Creative decisions justified with SCAMPER in 'SCAMPER_NOTES.md'
+- Creative decisions justified with SCAMPER and the ESCAPE model in 'SCAMPER_NOTES.md'

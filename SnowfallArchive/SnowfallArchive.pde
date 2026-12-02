@@ -21,6 +21,7 @@
     hover   see a match's stats
     S       sort by date / by combat score
     R       show wins only / show all
+    V       reverse the order (newest first, or lowest score first)
 */
 
 
@@ -49,6 +50,7 @@ NightSky sky;
 
 boolean sortByScore = false;    // false = date order, true = highest ACS first
 boolean winsOnly = false;       // true = fade out every match that wasn't a win
+boolean reversed = false;       // true = flip the order so the grid reads backwards
 
 
 // ---------- fonts ----------
@@ -123,8 +125,12 @@ void drawHeader() {
   text("Snowfall: my last 100 Valorant matches", GRID_LEFT, 52);
 
   String orderText;
-  if (sortByScore) {
+  if (sortByScore && !reversed) {
     orderText = "sorted by combat score, highest first";
+  } else if (sortByScore && reversed) {
+    orderText = "sorted by combat score, lowest first";
+  } else if (reversed) {
+    orderText = "newest match first, left to right, top to bottom";
   } else {
     orderText = "in the order I played them, left to right, top to bottom";
   }
@@ -138,6 +144,7 @@ void drawHeader() {
 // Gives every flake a grid position to drift towards.
 // In date order the flakes keep their CSV order.
 // In score order a sorted copy of the array is used, so the original order is never lost.
+// If reversed is on, that copy is flipped end to end before the cells are handed out.
 void arrangeFlakes() {
   Snowflake[] ordered = flakes.clone();
 
@@ -147,6 +154,10 @@ void arrangeFlakes() {
         return second.acs - first.acs;
       }
     });
+  }
+
+  if (reversed) {
+    java.util.Collections.reverse(java.util.Arrays.asList(ordered));
   }
 
   for (int position = 0; position < ordered.length; position++) {
@@ -167,5 +178,10 @@ void keyPressed() {
 
   if (key == 'r' || key == 'R') {
     winsOnly = !winsOnly;
+  }
+
+  if (key == 'v' || key == 'V') {
+    reversed = !reversed;
+    arrangeFlakes();
   }
 }

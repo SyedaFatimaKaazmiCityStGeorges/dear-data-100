@@ -105,5 +105,6 @@ class Legend {
     } else {
       text("R  show wins only", left, y + 20);
     }
+    text("V  reverse the order", left, y + 40);
   }
 }

@@ -41,3 +41,4 @@ Controls:
 - Hover over a snowflake to see that match's stats
 - S switches between date order and combat score order
 - R shows only wins, press again to show all
+- V reverses the order (newest first, or lowest score first)
