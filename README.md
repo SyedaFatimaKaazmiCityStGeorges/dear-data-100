@@ -2,81 +2,85 @@
 
 IN1007 Creative Coding, Part 2 sketch check-in. Syeda Fatima Kaazmi.
 
-My last 100 Valorant Swiftplay matches (from my tracker.gg match history) were selected as 100 snowflakes. One match = one snowflake object.
+**My question:** how do music, performance and my social interactions shape my experience of playing Valorant as a woman?
+
+The sketch shows my last 100 Valorant Swiftplay matches (24 Sep to 25 Nov 2026). Each match is one snowflake, made from a `Snowflake` class, so there are 100 snowflake objects on screen.
 
 ![Snowfall Archive screenshot](docs/screenshot.png)
 
-
 ## Run it
 
-Open the SnowfallArchive/SnowfallArchive.pde file in Processing 4.Open the SnowfallArchive/SnowfallArchive.pde file in Processing 4.
+1. Open `SnowfallArchive/SnowfallArchive.pde` in Processing 4.
 2. Press Run.
 
-The sketch reads the file `snowflakes.csv` from the file folder `data` inside of the folder `SnowfallArchive`. All of the .pde files in the folder will open as tabs and all of them will run.
+Keep the `data` folder inside `SnowfallArchive`. Every `.pde` file in the folder opens as a tab, and they all run together.
 
-Control | What it does |
+| Control | What it does |
 |---|---|
-Hover | Displays stats of the matched show.
-S | Sort by date / by combat score |
-R | Display only the wins / display all wins |
-V | Reverse the order |
+| Hover | Shows that match's stats, music, mood and comms |
+| S | Sort by combat score / back to date order |
+| M | Sort by mood change / back to date order |
+| V | Reverse the order |
+| R | Show wins only / show all |
 
+## The data
 
-Snowflakes are the most beautiful of all, and this is how to read them.
-
-Data | On the snowflake |
+| File | What's in it |
 |---|---|
-Colour | Agent I played |
-Size | Combat score (ACS) |
-Arms – Kills (one per kill) |
-Twigs on each arm, assists |
-Deaths | Dots in the middle ring |
+| `data/snowflakes.csv` | Game stats from my tracker.gg match history |
+| `data/personal.csv` | My own log for each match: music genre, mood before and after (1 to 5), team comms, and how teammates reacted to my gender |
+
+Row 1 of `personal.csv` goes with match 1 in `snowflakes.csv`, and so on.
+
+**Note:** `personal.csv` currently holds placeholder values, marked `placeholder` in its `source` column, while I collect my real log. The sketch shows an orange note under the grid until every row is real.
+
+## How to read a snowflake
+
+**The game**
+
+| On the snowflake | Data |
+|---|---|
+| Colour | Agent I played |
+| Size | Combat score (ACS) |
+| Arms | Kills (one per kill) |
+| Twigs on each arm | Assists |
+| Dots in the middle | Deaths |
 | Glowing halo | Win |
 | Dashed ring | Draw |
-Silver centre | Top 2 or Silver MVP |
-Sparkle | Clutch, 4k or ace |
-Spin | Damage delta: clockwise = more damage than taken |
+| Gold centre | Top 3 or MVP |
+| Sparkle | Clutch, 4k or ace |
+| Spin | Damage delta: clockwise = more damage dealt than taken |
 
-Full column list: docs/DATA_DICTIONARY.md
+**Me**
 
+| On the snowflake | Data |
+|---|---|
+| Ring colour | Mood change: pink = up, blue = down, grey = same |
+| Ring thickness | How big the mood change was |
+| Music note (bottom corner) | Music genre playing, coloured by genre. No note = no music |
+| Speech bubble (top corner) | Comms: filled = voice, outline = text, none = no comms |
+| Bubble colour | Reaction to my gender: white = not mentioned, amber = neutral, green = positive, red = negative |
 
-Class and Object Based Programming.Classes and Objects Based Programming.
+The key on the right also shows my average mood change for each music genre, how often I used comms, and how often each gender reaction happened.
 
-The `setup()` function reads the file `snowflakes.csv` and generates 100 objects of type `Snowflake`, one for each line of the file. All of the frames call update() and display() on every one of them in draw().
+Full column list: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
+
+## Classes
 
 | Tab | Class | Job |
 |---|---|---|
-SnowfallArchive.pde main Loads the data, creates the objects, runs draw(), handles keys |
-One match: Stores its stats, computes size, colour and spin, moves and draws itself | `Snowflake.pde` | `Snowflake` |
-AgentPalette.pde AgentPalette One colour per agent, shared by the flakes and the key |
-MatchSummary.pde | MatchSummary | Overall statistics for the 100 matches |
-The key panel on the right | `Legend.pde` | `Legend` |
-Tooltip.pde | Tooltip | The statistics box when hovering |
-Owns the falling snow, background gradient, `NightSky.pde`, `NightSky` |
-SnowParticle.pde | SnowParticle | One background snow dot (decoration only) |
+| `SnowfallArchive.pde` | main tab | Loads both CSVs, creates the objects, runs `draw()`, handles keys |
+| `Snowflake.pde` | `Snowflake` | One match: stores its stats and my log, works out its look, moves and draws itself |
+| `AgentPalette.pde` | `AgentPalette` | Colour for each agent |
+| `MusicKey.pde` | `MusicKey` | Colour for each music genre, and draws the music note |
+| `MatchSummary.pde` | `MatchSummary` | Totals: win rate, K/D, mood change by genre, comms and reaction counts |
+| `Legend.pde` | `Legend` | The two-column key panel |
+| `Tooltip.pde` | `Tooltip` | Stats box when hovering a flake |
+| `NightSky.pde` | `NightSky` | Background gradient, owns the falling snow |
+| `SnowParticle.pde` | `SnowParticle` | One background snow dot (decoration only) |
 
-Methods which return a value: `MatchSummary.winRate()`, `killDeathRatio()`, `averageAcs()`, `Snowflake.isWin()`, `Snowflake.describe()`, `AgentPalette.colourFor()`.
+Methods that return a value include `winRate()`, `killDeathRatio()`, `moodChangeWith(genre)`, `reactionCount(reaction)`, `moodChange()` and `isWin()`.
 
+## Creativity
 
-## Marking criteria
-
-Criterion | Where it is shown |
-|---|---|
-Engagement | Sketch runs in Processing 4, matches the Moodle submission |
-Data | 100 matches in snowflakes.csv; 100 snowflakes on screen; all snowflakes are hoverable |
-Creativity | SCAMPER and ESCAPE explained in terms of Snowflake encoding in [docs/SCAMPER_ESCAPE.md](docs/SCAMPER_ESCAPE.md) |
-Coding: `Snowflake` class (100 objects) and 6 support classes |
-
-
-## Repository layout
-
-```
-SnowfallArchive/        final Part 2 sketch (the one to mark)
-  data/snowflakes.csv   the 100 matches
-  *.pde                 one tab per class
-docs/
-  screenshot.png
-  DATA_DICTIONARY.md    every column, Part 1 and Part 2
-  SCAMPER_ESCAPE.md     creative decisions
-part1/                  Part 1 sketch, data and planning notes
-```
+My SCAMPER and ESCAPE decisions are in [docs/SCAMPER_ESCAPE.md](docs/SCAMPER_ESCAPE.md).
