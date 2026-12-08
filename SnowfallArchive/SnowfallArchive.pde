@@ -3,14 +3,21 @@
   Dear Data 100, Creative Coding Part 2
   Syeda Fatima Kaazmi
 
-  My last 100 Valorant Swiftplay matches (24 Sep to 25 Nov 2026),
-  taken from my tracker.gg match history.
+  My question: how do music, performance and my social interactions
+  shape my experience of playing Valorant as a woman?
+
+  My last 100 Valorant Swiftplay matches (24 Sep to 25 Nov 2026).
   Every match becomes one Snowflake object, so the sketch shows 100 data items.
 
-  This main tab sets everything up and runs the draw loop.
+  Two data files, joined by match number:
+    snowflakes.csv   game stats from my tracker.gg match history
+    personal.csv     my own log: music, mood before and after, team comms,
+                     and how teammates reacted to me being a girl
+
   Each class has its own tab:
     Snowflake      one match, drawn as a snowflake
     AgentPalette   which colour each agent gets
+    MusicKey       which colour each music genre gets, and the note symbol
     MatchSummary   totals across all 100 matches
     Legend         the key panel on the right
     Tooltip        the stats box shown when hovering a flake
@@ -19,9 +26,10 @@
 
   Controls:
     hover   see a match's stats
-    S       sort by date / by combat score
+    S       sort by combat score / back to date order
+    M       sort by mood change / back to date order
+    V       reverse the order
     R       show wins only / show all
-    V       reverse the order (newest first, or lowest score first)
 */
 
 
@@ -29,17 +37,26 @@
 
 final int MATCH_COUNT = 100;    // the Dear Data 100 target
 final int GRID_COLUMNS = 10;    // 10 x 10 grid of flakes
-final int GRID_LEFT = 70;       // x of the grid's left edge
+final int GRID_LEFT = 60;       // x of the grid's left edge
 final int GRID_TOP = 100;       // y of the grid's top edge
-final int CELL = 72;            // width and height of one grid cell
+final int CELL = 62;            // width and height of one grid cell
+
+
+// ---------- sort modes ----------
+
+final int BY_DATE = 0;
+final int BY_SCORE = 1;
+final int BY_MOOD = 2;
 
 
 // ---------- data and objects ----------
 
-Table matchTable;                              // the rows from snowflakes.csv
+Table matchTable;                              // game stats, from snowflakes.csv
+Table personalTable;                           // my own log, from personal.csv
 Snowflake[] flakes = new Snowflake[MATCH_COUNT];
 
 AgentPalette palette;
+MusicKey music;
 MatchSummary summary;
 Legend legend;
 Tooltip tooltip;
@@ -48,7 +65,7 @@ NightSky sky;
 
 // ---------- view settings changed by the keyboard ----------
 
-boolean sortByScore = false;    // false = date order, true = highest ACS first
+int sortMode = BY_DATE;
 boolean winsOnly = false;       // true = fade out every match that wasn't a win
 boolean reversed = false;       // true = flip the order so the grid reads backwards
 
@@ -60,7 +77,7 @@ PFont titleFont;
 
 
 void setup() {
-  size(1160, 850);
+  size(1360, 800);
   pixelDensity(displayDensity());
   smooth(8);
 
@@ -68,10 +85,11 @@ void setup() {
   titleFont = createFont("SansSerif.bold", 26);
 
   palette = new AgentPalette();
+  music = new MusicKey();
   loadMatches();
 
   summary = new MatchSummary(flakes);
-  legend = new Legend(GRID_LEFT + CELL * GRID_COLUMNS + 40, GRID_TOP);
+  legend = new Legend(GRID_LEFT + CELL * GRID_COLUMNS + 36, GRID_TOP);
   tooltip = new Tooltip();
   sky = new NightSky(160);
 
@@ -79,18 +97,26 @@ void setup() {
 }
 
 
-// Reads the CSV and turns each row into a Snowflake object.
+// Reads both CSVs and turns each match into a Snowflake object.
+// Row i of personal.csv belongs to row i of snowflakes.csv (same match number).
 void loadMatches() {
   matchTable = loadTable("snowflakes.csv", "header");
+  personalTable = loadTable("personal.csv", "header");
 
   if (matchTable == null || matchTable.getRowCount() < MATCH_COUNT) {
     println("snowflakes.csv is missing or has fewer than " + MATCH_COUNT + " rows. Check the data folder.");
     exit();
     return;
   }
+  if (personalTable == null || personalTable.getRowCount() < MATCH_COUNT) {
+    println("personal.csv is missing or has fewer than " + MATCH_COUNT + " rows. Check the data folder.");
+    exit();
+    return;
+  }
 
   for (int i = 0; i < MATCH_COUNT; i++) {
     flakes[i] = new Snowflake(matchTable.getRow(i), i);
+    flakes[i].readPersonal(personalTable.getRow(i));
   }
 }
 
@@ -110,6 +136,7 @@ void draw() {
   }
 
   legend.display();
+  drawPlaceholderNote();
 
   // The tooltip is drawn last so it sits on top of everything else.
   if (hoveredFlake != null) {
@@ -122,17 +149,15 @@ void drawHeader() {
   textFont(titleFont);
   textAlign(LEFT, BASELINE);
   fill(240, 246, 255);
-  text("Snowfall: my last 100 Valorant matches", GRID_LEFT, 52);
+  text("Snowfall: 100 matches, my music and my mood", GRID_LEFT, 52);
 
   String orderText;
-  if (sortByScore && !reversed) {
-    orderText = "sorted by combat score, highest first";
-  } else if (sortByScore && reversed) {
-    orderText = "sorted by combat score, lowest first";
-  } else if (reversed) {
-    orderText = "newest match first, left to right, top to bottom";
+  if (sortMode == BY_SCORE) {
+    orderText = reversed ? "sorted by combat score, lowest first" : "sorted by combat score, highest first";
+  } else if (sortMode == BY_MOOD) {
+    orderText = reversed ? "sorted by mood change, biggest drop first" : "sorted by mood change, biggest lift first";
   } else {
-    orderText = "in the order I played them, left to right, top to bottom";
+    orderText = reversed ? "newest match first" : "in the order I played them, left to right, top to bottom";
   }
 
   textFont(bodyFont);
@@ -141,17 +166,36 @@ void drawHeader() {
 }
 
 
+// While any row of personal.csv is still marked "placeholder",
+// a note under the grid says so. It disappears once every row is real.
+void drawPlaceholderNote() {
+  if (summary.placeholderRows == 0) {
+    return;
+  }
+  textFont(bodyFont);
+  textAlign(LEFT, BASELINE);
+  fill(255, 190, 120);
+  text("Note: music, mood and comms are placeholder values in " + summary.placeholderRows
+    + " of 100 matches, to be replaced with my real log.", GRID_LEFT, GRID_TOP + CELL * 10 + 30);
+}
+
+
 // Gives every flake a grid position to drift towards.
-// In date order the flakes keep their CSV order.
-// In score order a sorted copy of the array is used, so the original order is never lost.
+// A sorted copy of the array is used, so the original date order is never lost.
 // If reversed is on, that copy is flipped end to end before the cells are handed out.
 void arrangeFlakes() {
   Snowflake[] ordered = flakes.clone();
 
-  if (sortByScore) {
+  if (sortMode == BY_SCORE) {
     java.util.Arrays.sort(ordered, new java.util.Comparator<Snowflake>() {
       public int compare(Snowflake first, Snowflake second) {
         return second.acs - first.acs;
+      }
+    });
+  } else if (sortMode == BY_MOOD) {
+    java.util.Arrays.sort(ordered, new java.util.Comparator<Snowflake>() {
+      public int compare(Snowflake first, Snowflake second) {
+        return second.moodChange() - first.moodChange();
       }
     });
   }
@@ -170,19 +214,25 @@ void arrangeFlakes() {
 }
 
 
+// Pressing the same sort key twice goes back to date order.
 void keyPressed() {
   if (key == 's' || key == 'S') {
-    sortByScore = !sortByScore;
+    sortMode = (sortMode == BY_SCORE) ? BY_DATE : BY_SCORE;
     arrangeFlakes();
   }
 
-  if (key == 'r' || key == 'R') {
-    winsOnly = !winsOnly;
+  if (key == 'm' || key == 'M') {
+    sortMode = (sortMode == BY_MOOD) ? BY_DATE : BY_MOOD;
+    arrangeFlakes();
   }
 
   if (key == 'v' || key == 'V') {
     reversed = !reversed;
     arrangeFlakes();
+  }
+
+  if (key == 'r' || key == 'R') {
+    winsOnly = !winsOnly;
   }
 }
 
