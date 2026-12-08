@@ -64,5 +64,3 @@ Eliminated axes, numbers and additional variables to keep flakes clean. Only app
 The variables from Part 1 were music, mood and social and were rejected. It was too slow to do by hand to get 100 reliable observations per round, so I switched to match data that is logged automatically.
 What communicated best: glowing halo for wins and size for combat score. Strong games are easy to identify on the grid and can be identified immediately.
 In Part 1, the design was created using a 'GameRound' object with rhythm marks and outlines. In Part 2, I maintained the one-object-per-observation concept, but made each object a snowflake, so more fields could be in one shape.
-
-Questions I asked myself in my early SCAMPER work from Part 1 are in [part1/README.md](../part1/README.md).
