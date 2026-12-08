@@ -6,7 +6,7 @@ IN1007 Creative Coding, Part 2 sketch check-in. Syeda Fatima Kaazmi.
 
 The sketch shows my last 100 Valorant Swiftplay matches (24 Sep to 25 Nov 2026). Each match is one snowflake, made from a `Snowflake` class, so there are 100 snowflake objects on screen.
 
-![Snowfall Archive screenshot](docs/screenshot.png)
+![Snowfall Archive screenshot](docs/snowfall-v2.png)
 
 ## Run it
 
