@@ -12,6 +12,8 @@ class MatchSummary {
   int totalKills = 0;
   int totalDeaths = 0;
   int totalAcs = 0;
+  int totalMoodChange = 0;
+  int placeholderRows = 0;   // rows of personal.csv still marked "placeholder"
   int matchCount;
 
   Snowflake[] matches;
@@ -32,6 +34,10 @@ class MatchSummary {
       totalKills += flake.kills;
       totalDeaths += flake.deaths;
       totalAcs += flake.acs;
+      totalMoodChange += flake.moodChange();
+      if (flake.isPlaceholder) {
+        placeholderRows++;
+      }
     }
   }
 
@@ -63,5 +69,60 @@ class MatchSummary {
     }
     return count;
   }
-}
 
+
+  // Average mood change per match, for example +0.3
+  float averageMoodChange() {
+    return totalMoodChange / (float) matchCount;
+  }
+
+  // Average mood change in matches where this genre was playing.
+  // Returns 0 if I never played with that genre.
+  float moodChangeWith(String genre) {
+    int total = 0;
+    int count = 0;
+    for (Snowflake flake : matches) {
+      if (flake.musicGenre.equals(genre)) {
+        total += flake.moodChange();
+        count++;
+      }
+    }
+    if (count == 0) {
+      return 0;
+    }
+    return total / (float) count;
+  }
+
+  // How many matches had this music genre playing
+  int gamesWith(String genre) {
+    int count = 0;
+    for (Snowflake flake : matches) {
+      if (flake.musicGenre.equals(genre)) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  // How many matches teammates reacted to my gender in this way
+  int reactionCount(String reaction) {
+    int count = 0;
+    for (Snowflake flake : matches) {
+      if (flake.genderReaction.equals(reaction)) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  // How many matches used this kind of comms (None, Text or Voice)
+  int commsCount(String kind) {
+    int count = 0;
+    for (Snowflake flake : matches) {
+      if (flake.comms.equals(kind)) {
+        count++;
+      }
+    }
+    return count;
+  }
+}
