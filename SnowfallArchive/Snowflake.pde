@@ -12,6 +12,14 @@
     placement   -> gold centre for top 3 or MVP
     badges      -> sparkle for a clutch, 4k or ace
     ddDelta     -> spin speed and direction
+
+  And from my own log (personal.csv):
+    mood change      -> ring round the flake: warm pink = mood went up,
+                        blue = mood went down, grey = no change. Thicker = bigger change
+    music genre      -> coloured music note in the bottom-left corner (none = no music)
+    comms            -> speech bubble top-left: filled = voice, outline = text, none = no comms
+    gender reaction  -> bubble colour: white = not mentioned, amber = neutral,
+                        green = positive, red = negative
 */
 
 class Snowflake {
@@ -32,6 +40,14 @@ class Snowflake {
   int ddDelta;
   int hsPercent;
   int acs;
+
+  // ---------- my own log, from personal.csv ----------
+  String musicGenre;
+  int moodBefore;          // 1 (low) to 5 (high)
+  int moodAfter;
+  String comms;            // None, Text or Voice
+  String genderReaction;   // Not mentioned, Neutral, Positive or Negative
+  boolean isPlaceholder;   // true until I replace the row with my real log
 
   // ---------- values worked out from the stats ----------
   int placementRank;       // MVP counts as 1
@@ -84,6 +100,17 @@ class Snowflake {
   }
 
 
+  // Copies my own log for this match into the object.
+  void readPersonal(TableRow row) {
+    musicGenre = row.getString("musicGenre");
+    moodBefore = row.getInt("moodBefore");
+    moodAfter = row.getInt("moodAfter");
+    comms = row.getString("comms");
+    genderReaction = row.getString("genderReaction");
+    isPlaceholder = row.getString("source").equals("placeholder");
+  }
+
+
   // Turns the raw stats into the values used for drawing.
   void workOutLook() {
     if (placement.equals("MVP")) {
@@ -96,8 +123,8 @@ class Snowflake {
 
     tint = palette.colourFor(agent);
 
-    // ACS 0 to 380 maps to an arm length of 8 to 30 pixels.
-    radius = map(constrain(acs, 0, 380), 0, 380, 8, 30);
+    // ACS 0 to 380 maps to an arm length of 7 to 26 pixels.
+    radius = map(constrain(acs, 0, 380), 0, 380, 7, 26);
 
     // Positive damage delta spins clockwise, negative spins anticlockwise.
     spinSpeed = constrain(ddDelta, -150, 150) * 0.00015;
@@ -116,6 +143,11 @@ class Snowflake {
 
   boolean isTopThree() {
     return placementRank <= 3;
+  }
+
+  // How much my mood moved during the match, from -4 to +4.
+  int moodChange() {
+    return moodAfter - moodBefore;
   }
 
   // A flake is hidden when "wins only" is on and this match wasn't a win.
@@ -161,6 +193,7 @@ class Snowflake {
     } else if (isDraw()) {
       drawDrawRing(opacity);
     }
+    drawMoodRing(opacity);
 
     // Only the crystal itself spins, the halo and rings stay still.
     rotate(angle);
@@ -172,6 +205,10 @@ class Snowflake {
     if (highlightGame && !isHidden()) {
       drawSparkle();
     }
+
+    // The note and bubble sit in the cell's corners, so they don't spin.
+    music.drawNote(x - CELL / 2 + 9, y + CELL / 2 - 9, musicGenre, opacity);
+    drawCommsBubble(opacity);
   }
 
 
@@ -205,6 +242,61 @@ class Snowflake {
       line(cos(start) * ringRadius, sin(start) * ringRadius,
            cos(end) * ringRadius, sin(end) * ringRadius);
     }
+  }
+
+
+  // A thin ring round the flake for my mood change.
+  // Colour says which way it went, thickness says how far.
+  void drawMoodRing(float opacity) {
+    int change = moodChange();
+    color moodColour;
+    if (change > 0) {
+      moodColour = color(255, 150, 190);
+    } else if (change < 0) {
+      moodColour = color(100, 170, 255);
+    } else {
+      moodColour = color(170, 180, 200);
+    }
+
+    noFill();
+    stroke(moodColour, 210 * opacity);
+    strokeWeight(0.8 + abs(change) * 0.7);
+    float ringSize = (radius + 5) * 2;
+    ellipse(0, 0, ringSize, ringSize);
+  }
+
+
+  // A small speech bubble in the top-left corner of the cell.
+  // Voice = filled, text = outline, no comms = nothing.
+  // Its colour shows how teammates reacted to me being a girl.
+  void drawCommsBubble(float opacity) {
+    if (comms.equals("None")) {
+      return;
+    }
+
+    color reactionColour;
+    if (genderReaction.equals("Positive")) {
+      reactionColour = color(130, 230, 140);
+    } else if (genderReaction.equals("Negative")) {
+      reactionColour = color(255, 110, 110);
+    } else if (genderReaction.equals("Neutral")) {
+      reactionColour = color(255, 200, 110);
+    } else {
+      reactionColour = color(240, 246, 255);
+    }
+
+    float bubbleX = x - CELL / 2 + 10;
+    float bubbleY = y - CELL / 2 + 9;
+
+    stroke(reactionColour, 230 * opacity);
+    strokeWeight(1.2);
+    if (comms.equals("Voice")) {
+      fill(reactionColour, 230 * opacity);
+    } else {
+      noFill();
+    }
+    ellipse(bubbleX, bubbleY, 12, 8);
+    triangle(bubbleX - 3, bubbleY + 3, bubbleX - 5, bubbleY + 7, bubbleX, bubbleY + 3.5);
   }
 
 
@@ -288,10 +380,10 @@ class Snowflake {
       "Agent: " + agent + "   Placement: " + placement,
       "K / D / A: " + kills + " / " + deaths + " / " + assists,
       "ACS " + acs + "   HS " + hsPercent + "%   DD " + sign + ddDelta,
-      badgeText
+      badgeText,
+      "Music: " + musicGenre + "   Mood " + moodBefore + " -> " + moodAfter,
+      "Comms: " + comms + "   Gender: " + genderReaction + (isPlaceholder ? "   (placeholder)" : "")
     };
     return lines;
   }
 }
-
-
