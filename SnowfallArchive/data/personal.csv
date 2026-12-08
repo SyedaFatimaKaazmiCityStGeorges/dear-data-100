@@ -1,0 +1,101 @@
+match,musicGenre,moodBefore,moodAfter,comms,genderReaction,source
+1,Pop,3,2,None,Not mentioned,real
+2,Afrobeats,2,5,Text,Not mentioned,real
+3,Pop,2,1,Text,Not mentioned,real
+4,Afrobeats,2,2,Voice,Positive,real
+5,None,5,4,Text,Not mentioned,real
+6,EDM,4,5,Voice,Neutral,real
+7,EDM,4,5,Text,Positive,real
+8,Pop,3,4,None,Not mentioned,real
+9,Pop,3,1,Text,Not mentioned,real
+10,Hip-Hop,5,5,Text,Not mentioned,real
+11,Hip-Hop,3,4,Voice,Positive,real
+12,Afrobeats,4,2,None,Not mentioned,real
+13,Hip-Hop,3,2,Voice,Negative,real
+14,Hip-Hop,5,5,Text,Not mentioned,real
+15,Hip-Hop,3,3,Voice,Neutral,real
+16,EDM,2,2,None,Not mentioned,real
+17,Indie,3,3,None,Not mentioned,real
+18,EDM,5,5,Voice,Not mentioned,real
+19,EDM,3,1,Text,Not mentioned,real
+20,Afrobeats,4,3,None,Not mentioned,real
+21,None,5,4,Voice,Not mentioned,real
+22,Hip-Hop,4,5,Text,Neutral,real
+23,None,3,5,None,Not mentioned,real
+24,Afrobeats,3,1,None,Not mentioned,real
+25,Pop,3,1,None,Not mentioned,real
+26,Pop,3,1,Text,Not mentioned,real
+27,Hip-Hop,3,2,Voice,Not mentioned,real
+28,EDM,3,3,Text,Not mentioned,real
+29,EDM,3,2,None,Not mentioned,real
+30,Hip-Hop,5,5,Voice,Not mentioned,real
+31,Hip-Hop,2,5,Voice,Neutral,real
+32,Afrobeats,2,1,None,Not mentioned,real
+33,R&B,4,1,Text,Negative,real
+34,Hip-Hop,4,5,None,Not mentioned,real
+35,R&B,3,5,None,Not mentioned,real
+36,Afrobeats,3,2,None,Not mentioned,real
+37,Afrobeats,5,5,Voice,Not mentioned,real
+38,R&B,2,2,Text,Negative,real
+39,R&B,3,2,Voice,Negative,real
+40,Hip-Hop,3,2,Voice,Neutral,real
+41,Pop,3,2,Text,Positive,real
+42,Pop,2,5,Text,Not mentioned,real
+43,None,4,5,None,Not mentioned,real
+44,R&B,3,1,Text,Negative,real
+45,Hip-Hop,3,1,Text,Not mentioned,real
+46,Pop,3,3,Voice,Negative,real
+47,Hip-Hop,5,2,Voice,Negative,real
+48,None,4,3,Voice,Positive,real
+49,Pop,4,5,None,Not mentioned,real
+50,Pop,2,2,None,Not mentioned,real
+51,EDM,4,3,None,Not mentioned,real
+52,R&B,5,5,Voice,Not mentioned,real
+53,Pop,4,5,Text,Not mentioned,real
+54,R&B,2,1,None,Not mentioned,real
+55,EDM,4,2,Text,Not mentioned,real
+56,Afrobeats,4,1,Voice,Negative,real
+57,Pop,4,5,Voice,Neutral,real
+58,None,5,2,Voice,Negative,real
+59,Pop,4,4,Text,Negative,real
+60,Afrobeats,3,2,Voice,Not mentioned,real
+61,Hip-Hop,4,4,Text,Not mentioned,real
+62,Pop,2,3,Text,Positive,real
+63,EDM,3,4,Voice,Neutral,real
+64,None,5,4,None,Not mentioned,real
+65,Pop,3,4,Voice,Neutral,real
+66,Hip-Hop,3,3,None,Not mentioned,real
+67,None,5,4,Text,Not mentioned,real
+68,Hip-Hop,2,1,Text,Not mentioned,real
+69,Indie,3,2,Text,Not mentioned,real
+70,Pop,3,5,Voice,Positive,real
+71,Hip-Hop,3,4,None,Not mentioned,real
+72,EDM,4,1,Text,Not mentioned,real
+73,Afrobeats,4,5,None,Not mentioned,real
+74,EDM,3,3,Voice,Positive,real
+75,Hip-Hop,2,1,None,Not mentioned,real
+76,Pop,3,5,Text,Not mentioned,real
+77,Hip-Hop,4,4,None,Not mentioned,real
+78,Pop,3,4,None,Not mentioned,real
+79,Pop,3,4,Voice,Neutral,real
+80,Afrobeats,3,1,Voice,Negative,real
+81,EDM,4,5,Text,Positive,real
+82,Hip-Hop,3,2,Text,Neutral,real
+83,Hip-Hop,2,2,None,Not mentioned,real
+84,EDM,2,1,None,Not mentioned,real
+85,Pop,3,3,Text,Not mentioned,real
+86,Afrobeats,3,2,Text,Positive,real
+87,Pop,3,1,Voice,Negative,real
+88,Indie,3,1,Text,Not mentioned,real
+89,Pop,3,1,Text,Not mentioned,real
+90,Pop,4,5,None,Not mentioned,real
+91,Pop,4,5,None,Not mentioned,real
+92,None,3,1,None,Not mentioned,real
+93,Hip-Hop,4,4,Voice,Not mentioned,real
+94,None,3,1,Voice,Neutral,real
+95,EDM,4,2,Voice,Not mentioned,real
+96,None,2,1,Text,Not mentioned,real
+97,Indie,2,3,Text,Neutral,real
+98,Afrobeats,2,1,None,Not mentioned,real
+99,Afrobeats,3,5,Voice,Not mentioned,real
+100,Pop,4,5,Voice,Positive,real
