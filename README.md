@@ -68,22 +68,6 @@ Creativity | SCAMPER and ESCAPE explained in terms of Snowflake encoding in [doc
 Coding: `Snowflake` class (100 objects) and 6 support classes |
 
 
-Talking points to discuss during the check-in process (5 minutes)
-
-Data: This is my last 100 Valorant matches from tracker.gg. Each snowflake is one match.
-Read one flake: hover a large glowing one and read it out loud, e.g. Purple is Reyna, it's big because my combat score was high, it has 8 arms for 8 kills, and it glows because we won.
-3. **Code:** click on the `Snowflake` tab. Every row in the CSV is a Snowflake object that stores the stats and draws itself, and the `draw()` loops through all 100.
-4. **Creativity, SCAMPER:**
-   - Use snowflakes to replace a chart.
-   - Combine: 10 pieces of data in one shape
-   Adapt: Dear Data's hand-drawn symbols, built from numbers in code
-   - Modify: magnify good games, minify bad ones
-   - *Put to another use* (a winter symbol for gaming data)
-   Eliminate: no axes, details only on hover
-   Rearrange / Reverse: press S, R and V live
-5. **What it shows:** 40 wins, 57 losses, 3 draws, mostly Reyna. Press S to display the top games as the best.
-
-
 ## Repository layout
 
 ```
