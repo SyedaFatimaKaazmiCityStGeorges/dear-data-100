@@ -1,66 +1,71 @@
 # SCAMPER and ESCAPE: Snowfall Archive
 
-How my creative decisions relate to the SCAMPER and ESCAPE models.
+How my creative decisions fit the SCAMPER and ESCAPE models.
 
 # SCAMPER
 
 ## Substitute
-I replaced the plain charts with hand-drawn symbols in Dear Data, so I replaced the match stats with snowflakes. A match turns into a crystal rather than a row in a table, and the falling snow is substituted for a plain chart background.
+Dear Data swapped plain charts for hand-drawn symbols, so I swapped my match stats for snowflakes. A match becomes a crystal instead of a row in a table, and a falling-snow night sky replaces a plain chart background.
 
 ## Combine
-Ten pieces of data are attached to one snowflake, all in one shape: agent, combat score, kills, deaths, assists, result, placement, badges, damage delta and position in time. I also combined the Dear Data postcard idea with a winter night scene.
+One snowflake carries the game and me at the same time:
+- **The game:** agent, combat score, kills, deaths, assists, result, placement, badges and damage delta.
+- **Me:** mood change, music genre, team comms and how teammates reacted to my gender.
+
+I also combined two data sources, tracker.gg stats and my own log, joined by match number.
 
 ## Adapt
-Dear Data's symbols are drawn by hand. I took the idea for code, and made a symbol that is constructed directly from the numbers, and the CSV draws the picture. All snowflakes have six arms, but I made the number of arms correspond to the number of kills, hence the shape includes data.
+Dear Data's symbols are drawn by hand. I adapted the idea for code, so the CSV draws the picture. Real snowflakes have six arms, but mine have one arm per kill, so the shape itself carries data. I adapted everyday symbols too: a music note for music, and a speech bubble for comms.
 
 ## Modify (Magnify / Minify)
-The high combat score results in a growth of a big crystal, and wins are awarded a glowing halo, making them more visible from a distance across the grid.
-A weak game will turn into a small, sparse flake. If there are no kills in a match, then there are no arms in the match, only the centre and death dots.
-The twigs only show up when I get assists, and the spin only rotates in one direction or the other, but combined they create an infinite number of flakes.
+- **Magnify:** a high combat score grows a big crystal, wins glow, and a big mood change gets a thick ring.
+- **Minify:** a weak game shrinks to a small, sparse flake. A match with 0 kills has no arms at all.
+- **Small change, big effect:** a ring's colour (pink up, blue down) shows at a glance whether a match lifted or dropped my mood.
 
-Use for another purpose.
-Snow is typically a seasonal decoration. Here a winter scene is used to show gaming performance. The background snow does not contain any data, it is just for setting the mood, but the snowflakes in the grid contain all the data.
+## Put to another use
+Snow is usually seasonal decoration. Here a winter scene shows gaming performance and how gaming makes me feel. The background snow carries no data, it only sets the mood.
 
 ## Eliminate
-Main view with no axes, gridlines or numbers. Everything is explained by the key on the right and the hover tooltip.
-- Map and headshot % are not part of the shape, but are only displayed in the flake tooltip, thus the flake remains readable.
-In Part 1 I had the music, mood and social variables but in this part I only had the data that is recorded for every match.
+- No axes, gridlines or numbers on the main view. The key and the hover tooltip explain everything.
+- Map and headshot % are left out of the shape and only appear in the tooltip.
+- From my Part 1 plan I dropped music energy and the overall social score, and kept the fields that answer my question most directly: genre, mood, comms and gender reaction.
 
 ## Rearrange (Reverse)
-Score order is reversed by -S, so that my best games are grouped together at the top.
-I can read newest first or lowest score first with -V.
-Only wins are left standing, as -R covers all losses and draws.
-- Each of the rearrangements tells a different story, using the same 100 objects.
+- **S** sorts by combat score, so my best games are at the top.
+- **M** sorts by mood change, so the matches that lifted my mood are at the top and the ones that dropped it sink to the bottom.
+- **V** reverses whichever order is showing.
+- **R** fades out every loss and draw, leaving only the wins.
+- Each rearrangement tells a different story with the same 100 objects.
 
 ---
 
-# ESCAPE model: how I used it
+# ESCAPE
 
-ESCAPE is Dear Data's version of SCAMPER. Each part appears in the Snowfall Archive like this.
+ESCAPE is the Dear Data version of SCAMPER. This is how each part shows up in the Snowfall Archive.
 
 ## Explore Expressive Effects
-The sketch begins with flakes drifting down and placing themselves when the sketch is played, each flake spins at a rate determined by its damage delta, glows when damaged, and highlight games sparkle and twinkle.
+Flakes drift down into place when the sketch starts. Each one spins at a speed set by its damage delta, wins glow, highlight games twinkle, and the mood rings change colour.
 
 ## Specialise
-I made the general Dear Data symbol idea specific to Valorant. Arms are kills, twigs are assists and the dots in the center are deaths. My data has information on spin direction, which indicates if I inflicted more damage than I received.
+I made the general Dear Data idea specific to me as a woman playing Valorant. The parts of a snowflake map to parts of a match, and the corner symbols show my side of it: music, comms and how teammates reacted to my gender.
 
 ## Combine
-The idea combined two inspirations: Dear Data's postcards, which were one-symbol-per-item, and the image of a winter night sky. Together, they form a field of 100 different snowflakes, each for a match.
+Two inspirations: Dear Data's one-symbol-per-item postcards, and a winter night sky. Together they make a field of 100 different snowflakes, one per match.
 
-Adapt (Reverse, Modify, Substitute)
-V = Reverse: Reverses the order of the grid.
-- Size, arm count, twigs and spin all change with the stats.
-The snowflakes are substituted for bars and the agent colours are substituted for a legend of names.
+## Adapt (Reverse, Modify, Substitute)
+- **Reverse:** V flips the order of the grid.
+- **Modify:** size, arms, twigs, spin and ring thickness all change with the data.
+- **Substitute:** snowflakes instead of bars, colours instead of name labels, and symbols (notes, bubbles) instead of words.
 
-Use in a different way.Use in another manner.
-The snowflake is usually a symbol of winter. I instead used it for match performance data.
+## Put to Another Use
+The snowflake is usually a symbol of winter. I used it for match performance and mood instead.
 
 ## Eliminate
-Eliminated axes, numbers and additional variables to keep flakes clean. Only appears when hovered.
+No axes, numbers or long labels on the flakes. Details only appear when you hover.
 
 ---
 
-## Reflection
-The variables from Part 1 were music, mood and social and were rejected. It was too slow to do by hand to get 100 reliable observations per round, so I switched to match data that is logged automatically.
-What communicated best: glowing halo for wins and size for combat score. Strong games are easy to identify on the grid and can be identified immediately.
-In Part 1, the design was created using a 'GameRound' object with rhythm marks and outlines. In Part 2, I maintained the one-object-per-observation concept, but made each object a snowflake, so more fields could be in one shape.
+# Reflection
+- **Part 1 to Part 2:** Part 1 used a `GameRound` object per round. Part 2 keeps one object per observation, but each object is a snowflake per match, so the game stats and my personal log fit in one shape.
+- **What communicates best:** the glowing halo for wins and size for combat score make strong games easy to spot. The mood ring colours make the M sort easy to read: pink at the top, blue at the bottom.
+- **Data status:** the personal log currently holds placeholder values. The sketch marks this on screen until my real log replaces it.
