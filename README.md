@@ -84,3 +84,6 @@ Methods that return a value include `winRate()`, `killDeathRatio()`, `moodChange
 ## Creativity
 
 My SCAMPER and ESCAPE decisions are in [docs/SCAMPER_ESCAPE.md](docs/SCAMPER_ESCAPE.md).
+
+
+Use of ai to explain/debug problems I was unsure of even after doing research.
